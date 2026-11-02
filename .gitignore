@@ -44,3 +44,6 @@ logs/security/
 .agents/
 .claude/skills/
 skills-lock.json
+
+# 参加者の実名・SNSアカウント等が入った個人情報ファイル(publicリポジトリのため追跡しない)
+src/lib/data/始祖会関東 - ユニークユーザ.csv
