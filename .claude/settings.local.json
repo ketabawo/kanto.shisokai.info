@@ -33,12 +33,28 @@
       "WebFetch(domain:kanto.shisokai.info)",
       "WebFetch(domain:www.shisokai.info)",
       "Bash(grep -oE '2026[年/-]?[0-9]{1,2}[月/-]?[0-9]{0,2}[日]?[^<]{0,30}')",
-      "WebSearch"
+      "WebSearch",
+      "Bash(dig +short kanto.shisokai.info)",
+      "Bash(dig +short www.shisokai.info)",
+      "Bash(dig +short shisokai.info)",
+      "Bash(dig +short zx10.ketabawo.asia)",
+      "Bash(dig +short ketabawo.asia)",
+      "Bash(dig +short -x 202.172.28.6)",
+      "Bash(grep -v '^ *$')",
+      "Bash(npm run *)",
+      "Bash(sips -g pixelWidth -g pixelHeight /tmp/zx10_banner.jpg)",
+      "Bash(sips -g pixelWidth -g pixelHeight /tmp/kujira.gif)",
+      "Bash(command -v identify)",
+      "Bash(identify /tmp/kujira.gif)",
+      "Bash(command -v gif2webp)",
+      "Bash(gif2webp -q 85 /tmp/kujira.gif -o static/images/banner-kujirakai.webp)",
+      "Bash(webpinfo static/images/banner-kujirakai.webp)"
     ],
     "deny": [],
     "additionalDirectories": [
       "/Users/takuobatake/Sites/mysites/shisokai/static/images",
-      "/Users/takuobatake/Downloads"
+      "/Users/takuobatake/Downloads",
+      "/private/tmp"
     ]
   }
 }

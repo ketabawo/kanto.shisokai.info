@@ -2,12 +2,17 @@
   import { onMount } from 'svelte';
   import UserStatisticsChart from '$lib/UserStatisticsChart.svelte';
   import { GAS_ENTRY_SHEET_NAME, ENTRY_TARGET_COUNT } from '$lib/entryConfig';
+  import { trackEntryClick } from '$lib/analytics';
+  import { isBlockedName, isBlockedEmail } from '$lib/entryBlocklist';
 
   // ビルド時に埋め込まれた日付
   const buildTime = __BUILD_DATE__;
 
   // 募集の受付状態（false = 募集終了、true = 受付中）
-  const ENTRY_OPEN = true;
+  const ENTRY_OPEN = false;
+
+  // トップのお知らせバナー表示フラグ（次回使う時にtrueにして.siteNoticeBar内の文言を書き換える）
+  const SHOW_SITE_NOTICE = false;
 
   // Type assertions for window globals
 
@@ -15,6 +20,10 @@
   let showEntryModal = false;
   let showAlreadyEnteredModal = false;
   let previousEntryInfo: { submittedAt: string; handleName: string; name: string } | null = null;
+
+  // 静的HTMLの生ソースにメールアドレスをそのまま残さないため、
+  // クライアント側で分割した文字列から組み立てる(簡易的なBOT対策)
+  let emailAddress = '';
 
   // 参加表明済みかどうかをブラウザに記憶しておくキー（開催回ごとに自動で分かれる）
   const ENTRY_LOCAL_STORAGE_KEY = `shisokai_entry_${GAS_ENTRY_SHEET_NAME}`;
@@ -33,6 +42,7 @@
   let isSubmitting = false;
   let submitMessage = '';
   let submitError = '';
+  let recordFailed = false;
   let recaptchaToken = '';
 
   // reCAPTCHA サイトキー
@@ -76,6 +86,19 @@
     }
   }
 
+  function scrollToEventInfo() {
+    const eventSection = document.querySelector('#eventInfo');
+    if (eventSection && eventSection instanceof HTMLElement) {
+      const headerHeight = 120; // ヘッダーの高さ + 20px
+      const targetPosition = eventSection.offsetTop - headerHeight;
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }
+
   function showPhotoModal() {
     showModal = true;
   }
@@ -92,6 +115,11 @@
       return;
     }
     openEntryForm();
+  }
+
+  function handleEntryButtonClick(buttonLocation: string) {
+    trackEntryClick(buttonLocation);
+    showEntryModalHandler();
   }
 
   function getStoredEntryInfo() {
@@ -186,27 +214,34 @@
   }
 
   // スプレッドシートへの記録は失敗してもフォーム送信自体には影響させない
-  function recordToSpreadsheet(data: typeof entryForm) {
-    if (!GAS_ENTRY_WEBHOOK_URL) return;
+  // 戻り値: スプレッドシートへの記録に成功したか（失敗時はUIで利用者に注意喚起するため）
+  async function recordToSpreadsheet(data: typeof entryForm, token: string): Promise<boolean> {
+    if (!GAS_ENTRY_WEBHOOK_URL) return true;
 
-    fetch(GAS_ENTRY_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        sheetName: GAS_ENTRY_SHEET_NAME,
-        timestamp: new Date().toISOString(),
-        name: data.name,
-        handleName: data.handleName,
-        email: data.email,
-        bikeModel: data.bikeModel,
-        prefecture: data.prefecture,
-        participationRate: data.participationRate,
-        companions: data.companions,
-        remarks: data.remarks
-      })
-    }).catch((err) => {
+    try {
+      const res = await fetch(GAS_ENTRY_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          sheetName: GAS_ENTRY_SHEET_NAME,
+          timestamp: new Date().toISOString(),
+          name: data.name,
+          handleName: data.handleName,
+          email: data.email,
+          bikeModel: data.bikeModel,
+          prefecture: data.prefecture,
+          participationRate: data.participationRate,
+          companions: data.companions,
+          remarks: data.remarks,
+          'g-recaptcha-response': token
+        })
+      });
+      const result = await res.json();
+      return result.result === 'success';
+    } catch (err) {
       console.error('スプレッドシート記録に失敗しました:', err);
-    });
+      return false;
+    }
   }
 
   // このブラウザで参加表明済みであることを記憶しておく（次回開催時はキーが変わるので自動でリセットされる）
@@ -242,11 +277,18 @@
     isSubmitting = true;
     submitMessage = '';
     submitError = '';
+    recordFailed = false;
 
     try {
       // reCAPTCHA検証
       if (!recaptchaToken) {
         submitError = 'reCAPTCHAの確認を完了してください。';
+        isSubmitting = false;
+        return;
+      }
+
+      if (await isBlockedName(entryForm.name) || await isBlockedEmail(entryForm.email)) {
+        submitError = '大変申し訳ございませんが、お申し込みを受け付けることができません。';
         isSubmitting = false;
         return;
       }
@@ -288,7 +330,7 @@
       );
 
       if (response.status === 200) {
-        recordToSpreadsheet(entryForm);
+        recordFailed = !(await recordToSpreadsheet(entryForm, recaptchaToken));
         saveEntryToLocalStorage(entryForm);
         submitMessage = 'done';
         entryForm = {
@@ -338,7 +380,7 @@
   }
 
   function updateCountdown() {
-    const deadline = new Date('2026-11-01T06:00:00+09:00'); // 2026年11月1日 朝6時（JST）
+    const deadline = new Date('2026-11-01T07:00:00+09:00'); // 2026年11月1日 朝7時（JST）
     const now = new Date();
     const diff = deadline.getTime() - now.getTime();
 
@@ -363,6 +405,10 @@
 
   // スクロール位置を監視
   onMount(() => {
+    const emailUser = 'info';
+    const emailDomain = 'shisokai.info';
+    emailAddress = `${emailUser}@${emailDomain}`;
+
     // フローティングボタンのイベントリスナー
     const handleOpenEntryModal = () => {
       showEntryModalHandler();
@@ -457,14 +503,10 @@
       }
     },
     "organizer": {
-      "@type": "Organization",
-      "name": "始祖会関東",
-      "url": "https://kanto.shisokai.info"
+      "@id": "https://kanto.shisokai.info/#organization"
     },
     "performer": {
-      "@type": "Organization",
-      "name": "始祖会関東",
-      "url": "https://kanto.shisokai.info"
+      "@id": "https://kanto.shisokai.info/#organization"
     },
     "offers": {
       "@type": "Offer",
@@ -478,10 +520,11 @@
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "始祖会 Kanto Owners Meeting",
-    "alternateName": "始祖会関東",
+    "@id": "https://kanto.shisokai.info/#organization",
+    "name": "始祖会関東",
     "url": "https://kanto.shisokai.info",
     "logo": "https://kanto.shisokai.info/images/logo.webp",
+    "foundingDate": "2023-09-10",
     "description": "GPZ1000RX（ZXT00A/鯨）とZX-10（ZXT00B/鯱）オーナーのための交流を主としたオフ会",
     "sameAs": [
       "https://zx10.ketabawo.asia/",
@@ -500,12 +543,18 @@
     "url": "https://kanto.shisokai.info",
     "description": "GPZ1000RX・ZX-10オーナーズミーティング",
     "publisher": {
-      "@type": "Organization",
-      "name": "始祖会関東"
+      "@id": "https://kanto.shisokai.info/#organization"
     },
     "inLanguage": "ja"
   })}</script>`}
 </svelte:head>
+
+{#if SHOW_SITE_NOTICE}
+<div class="siteNoticeBar">
+  <span class="material-icons">check_circle</span>
+  <p>第7回（11/1）は天候も問題なさそうなので、予定通り開催いたします！ご参加予定の皆様、当日お気をつけてお越しください。</p>
+</div>
+{/if}
 
 <section class="hero">
   <!-- Background image -->
@@ -520,15 +569,15 @@
       <p class="heroSubtitle">for <strong title="zxt00a">GPZ1000RX</strong> & <strong title="zxt00b">ZX-10</strong></p>
       <p class="heroDescription">
         世に回遊している鯨と鯱を愛する孤高な主たちが邂逅を果たせる聖地
-        {#if ENTRY_OPEN}<br><span class="heroCatchphrase">2026 Side-B 参加者募集中！<br><span class="heroMediaBadge">カワサキバイクマガジン取材あり</span></span>{:else}<br><span class="heroCatchphrase">次回2026 Side-B は2026年11月1日（日）開催<br><span class="heroMediaBadge">カワサキバイクマガジン取材あり</span></span>{/if}
+        {#if ENTRY_OPEN}<br><span class="heroCatchphrase">2026 Side-B 参加者募集中！<br><span class="heroMediaBadge">カワサキバイクマガジン取材あり</span></span>{:else}<br><span class="heroCatchphrase">多数のご参加、ありがとうございました。<br>次回は2027年5月を予定しています。</span>{/if}
       </p>
       <div class="heroButtons heroButtonsCentered">
         {#if ENTRY_OPEN}
-        <button class="btn btnPrimary" on:click={showEntryModalHandler}>
+        <button class="btn btnPrimary" on:click={scrollToEventInfo}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
           </svg>
-          参加する
+          次回開催情報
         </button>
         {/if}
         <button class="btn btnSecondary" on:click={scrollToFeatures}>
@@ -636,10 +685,18 @@
             <span class="material-icons submitCompleteIcon">check_circle</span>
             <h4>参加表明を受け付けました</h4>
             <p>ありがとうございます！</p>
+            {#if recordFailed}
+              <p class="submitCompleteWarning">※ 参加者リストへの記録に失敗した可能性があります。お手数ですが{#if emailAddress}<a href="mailto:{emailAddress}">{emailAddress}</a>{:else}<span class="emailPlaceholder">(JavaScriptを有効にしてご覧ください)</span>{/if}までご連絡いただけますと幸いです。</p>
+            {/if}
             <p class="submitCompleteNote">※ ご入力のメールアドレスに受付控えをお送りします。<br>数日経っても控えが届かない場合は、迷惑メールフォルダをご確認のうえ、<br>お問い合わせください。</p>
+            <p class="submitCompleteNote">※ 急遽参加できなくなった場合は、お手数ですが{#if emailAddress}<a href="mailto:{emailAddress}">{emailAddress}</a>{:else}<span class="emailPlaceholder">(JavaScriptを有効にしてご覧ください)</span>{/if}までご連絡ください。</p>
             <button class="btn btnPrimary" on:click={closeEntryModal}>閉じる</button>
           </div>
         {:else}
+        <div class="entryNoticeBox">
+          <span class="material-icons">info</span>
+          <p>10月20日 7:00〜8:25頃、メール送信サービスの障害により参加表明の送信ができない状態が発生しておりました。この時間帯に「送信に失敗しました」と表示され、そのままになっている方は、お手数ですが再度送信をお願いいたします。</p>
+        </div>
         <form class="entryForm" on:submit={handleEntrySubmit}>
           <div class="formGroup">
             <label for="entryName">お名前 <span class="required">*</span></label>
@@ -662,7 +719,7 @@
               disabled={isSubmitting}
               placeholder="シャチ太郎 or zx10.ketabawo"
             />
-            <p class="fieldNote">※ブログの参加者名がハンドルネームまたはInstagramアカウント名で表示されます。</p>
+            <p class="fieldNote">こちらを入力すると参加者リストのお名前に表示され、未入力だと上記のお名前が表示されます。</p>
           </div>
 
           <div class="formGroup">
@@ -816,7 +873,7 @@
                   30%
                 </label>
               </div>
-              <p class="fieldNote">※現在の想定で構いません</p>
+              <p class="fieldNote">※当日晴れである前提で現在の想定で構いません</p>
             </fieldset>
           </div>
 
@@ -849,9 +906,13 @@
             <div id="entry-recaptcha"></div>
           </div>
 
+          <p class="privacyNotice">
+            ご入力いただいた個人情報は、参加申し込みの受付およびイベント運営のために利用します。詳しくは<a href="/privacy/">プライバシーポリシー</a>をご確認ください。
+          </p>
+
           <div class="formActions">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               class="btnSubmit"
               disabled={isSubmitting}
             >
@@ -885,7 +946,7 @@
     <h2 class="sectionTitle">始祖会 Kanto Owners Meetingとは</h2>
     <div class="aboutContent">
       <p>
-ロングセラーであるGPZ900RからZZR1100までの過渡期を支えたGPZ1000RXとZX-10を対象とした年2回開催のオーナーズミーティングで、2016年3月に西日本エリアでスタートし現在休止中の「始祖会」から名前をお借りして関東エリアで開催しています。
+始祖会 Kanto Owners Meeting（始祖会関東）は、GPZ1000RXとZX-10のオーナーのための交流を主としたオフ会です。ロングセラーであるGPZ900RからZZR1100までの過渡期を支えたGPZ1000RXとZX-10を対象とした年2回開催のオーナーズミーティングで、2016年3月に西日本エリアでスタートし現在休止中の「始祖会」から名前をお借りして関東エリアで開催しています。
       </p>
       <p>
         型式「ZXT00」シリーズの起点であるGPZ1000RXと今も尚続く「ZX」シリーズの起点であるZX-10を対象としているのが始祖会の由来だとかなんとか。
@@ -1063,7 +1124,7 @@
 
       <div class="faqItem">
         <h3 class="faqQuestion"><span class="material-icons">quiz</span>始祖会 Kanto Owners Meetingへの参加方法を教えてください</h3>
-        <p class="faqAnswer">ページ内の「参加する」ボタンから必要情報を入力のうえ送信してください。</p>
+        <p class="faqAnswer">ページ内の「参加する」ボタンから必要情報を入力のうえ送信してください。ネット環境がない・ガラケーをご利用中など、フォーム操作が難しい場合は{#if emailAddress}<a href="mailto:{emailAddress}">{emailAddress}</a>{:else}<span class="emailPlaceholder">(JavaScriptを有効にしてご覧ください)</span>{/if}までご連絡ください。</p>
       </div>
 
       <div class="faqItem">
@@ -1083,7 +1144,7 @@
 </section>
 
 {#if ENTRY_OPEN}
-<section class="section">
+<section class="section" id="eventInfo">
   <div class="container">
     <h2 class="sectionTitle">次回開催情報</h2>
 
@@ -1161,6 +1222,7 @@
               <ul style="margin: 0; padding-left: 20px; list-style-type: disc;">
                 <li><a href="https://riberty.re-one.net/" target="_blank" rel="noopener noreferrer">Riders Base Riberty</a> さま</li>
                 <li><a href="https://www.bunyusha-p.com/" target="_blank" rel="noopener noreferrer">文友舎</a> さま</li>
+                <li><a href="https://event.webike.net/event/5407/" target="_blank" rel="noopener noreferrer">Web!ke</a> さま（先着30名様に500ポイントプレゼント！）</li>
               </ul>
             </td>
           </tr>
@@ -1170,7 +1232,7 @@
             <th>申し込み方法</th>
             <td>
               <p class="entryNote">参加方向で調整中の方でもお申し込みいただけます</p>
-              <button class="btn btnPrimary entryButton" on:click={showEntryModalHandler}>
+              <button class="btn btnPrimary entryButton" on:click={() => handleEntryButtonClick('event_details')}>
                 <span class="material-icons">event</span>
                 参加する
               </button>
@@ -1213,7 +1275,12 @@
                       <tbody>
                         {#each entryStats.participants as participant}
                           <tr>
-                            <td>{participant.displayName}</td>
+                            <td>
+                              {participant.displayName}
+                              {#if participant.isNew}
+                                <span class="newBadge">NEW</span>
+                              {/if}
+                            </td>
                             <td>{participant.bikeModel}</td>
                             <td>{participant.prefecture}</td>
                             <td>{participant.participationRate}</td>
@@ -1984,6 +2051,11 @@
     font-size: 1rem;
   }
 
+  .emailPlaceholder {
+    color: #999;
+    font-size: 0.9em;
+  }
+
   @media (max-width: 767px) {
     .faqContainer {
       padding: 0 20px;
@@ -2386,6 +2458,19 @@
     background-color: #fafafa;
   }
 
+  .newBadge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: #eb1000;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: bold;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
   .participantListLink {
     margin-top: 15px;
     text-align: center;
@@ -2660,6 +2745,23 @@
     line-height: 1.8;
   }
 
+  .submitCompleteWarning {
+    font-size: 0.85rem;
+    color: #7a5600;
+    background: #fff8e1;
+    border: 1px solid #ffca28;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 16px 0;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .submitCompleteWarning a {
+    color: #7a5600;
+    text-decoration: underline;
+  }
+
   .submitComplete .btn {
     margin-top: 10px;
   }
@@ -2681,6 +2783,75 @@
     font-size: 1.1rem;
     margin-right: 8px;
     vertical-align: middle;
+  }
+
+  .siteNoticeBar {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: #e8f5e9;
+    border-bottom: 1px solid #66bb6a;
+  }
+
+  .siteNoticeBar .material-icons {
+    color: #2e7d32;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .siteNoticeBar p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #1b4d1e;
+    max-width: 900px;
+  }
+
+  @media (max-width: 767px) {
+    .siteNoticeBar {
+      padding: 8px 14px;
+    }
+  }
+
+  .entryNoticeBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background-color: #fff8e1;
+    border: 1px solid #ffca28;
+    border-radius: 6px;
+  }
+
+  .entryNoticeBox .material-icons {
+    color: #f9a825;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .entryNoticeBox p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #5d4a00;
+  }
+
+  .privacyNotice {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  .privacyNotice a {
+    color: #b81c25;
+    text-decoration: underline;
+  }
+
+  .privacyNotice a:hover {
+    color: #8a1019;
   }
 
   .formNote {

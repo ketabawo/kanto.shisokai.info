@@ -3,12 +3,16 @@
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import { fly } from 'svelte/transition';
+  import { trackEntryClick } from '$lib/analytics';
 
   let isMenuOpen = false;
   let showSponsorModal = false;
 
+  // 管理用ページ(ダッシュボード等)ではスポンサー枠・関連サイト・SNSシェアを非表示にする
+  $: isAdminPage = $page.url.pathname.startsWith('/dashboards');
+
   // 募集の受付状態（false = 募集終了、true = 受付中）
-  const ENTRY_OPEN = true;
+  const ENTRY_OPEN = false;
 
   let countdownText = '';
   let showFloatingButton = false;
@@ -30,6 +34,7 @@
   }
 
   function showFloatingEntryModal() {
+    trackEntryClick('floating');
     window.dispatchEvent(new CustomEvent('openEntryModal'));
   }
 
@@ -173,6 +178,7 @@
 </div>
 {/if}
 
+{#if !isAdminPage}
 <section class="sponsorSection">
   <div class="sponsorSection__container">
     <div class="sponsorSection__banners">
@@ -182,7 +188,7 @@
       <a href="http://cafedoor.jp/" target="_blank" rel="noopener noreferrer">
         <img src="/images/banner-door.webp" alt="cafe door" class="sponsorSection__banner" width="300" height="100" />
       </a>
-      <a href="http://www.coregarage-japan.com/" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.coregarage-japan.com/" target="_blank" rel="noopener noreferrer">
         <img src="/images/banner-coregarage.webp" alt="Core Garage" class="sponsorSection__banner" width="300" height="100" />
       </a>
     </div>
@@ -193,6 +199,7 @@
     <span class="material-icons helpIcon" on:click={showSponsorModalHandler}>help_center</span>
   </div>
 </section>
+{/if}
 
 {#if showSponsorModal}
   <!-- svelte-ignore a11y-click-events-have-key-events -->
@@ -216,8 +223,25 @@
   </div>
 {/if}
 
+{#if !isAdminPage}
+<section class="relatedSection">
+  <div class="relatedSection__container">
+    <h2 class="relatedSection__title">関連サイト</h2>
+    <div class="relatedSection__banners">
+      <a href="https://1000rx.net/" target="_blank" rel="noopener noreferrer">
+        <img src="/images/banner-kujirakai.webp" alt="鯨会｜GPZ1000RX Owner's Club" class="relatedSection__banner" width="135" height="45" />
+      </a>
+      <a href="https://zx10.web.fc2.com/" target="_blank" rel="noopener noreferrer">
+        <img src="/images/banner-zx10file.webp" alt="ZX-10 FILE｜カワサキ ZX-10 オーナーズサイト" class="relatedSection__banner" width="600" height="110" />
+      </a>
+    </div>
+  </div>
+</section>
+{/if}
+
 <footer class="siteFooter">
   <div class="siteFooter__container">
+    {#if !isAdminPage}
     <div class="shareSection">
       <div class="shareButtons">
         <!-- X (Twitter) -->
@@ -279,6 +303,7 @@
         </a>
       </div>
     </div>
+    {/if}
 
     <nav class="footerNav">
       <ul class="footerNav__list">
@@ -289,6 +314,7 @@
         <li><a href="/media/">メディア掲載</a></li>
         <li><a href="/faqs/">よくある質問</a></li>
         <li><a href="/contact/">お問い合わせ</a></li>
+        <li><a href="/privacy/">プライバシーポリシー</a></li>
       </ul>
     </nav>
 
@@ -304,7 +330,6 @@
   }
 
   :global(body) {
-    overflow-x: hidden;
     position: relative;
   }
 
@@ -486,6 +511,48 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .relatedSection {
+    background-color: #f5f5f5;
+    padding: 0 0 30px;
+  }
+
+  .relatedSection__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .relatedSection__title {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #595959;
+    letter-spacing: 0.05em;
+    margin: 0 0 16px;
+  }
+
+  .relatedSection__banners {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .relatedSection__banner {
+    height: 55px;
+    width: auto;
+    max-width: 100%;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .relatedSection__banner:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
   .helpIcon {
@@ -720,7 +787,7 @@
 
   /* リンクの色 */
   a {
-    color: #1e90ff;
+    color: #0969da;
     text-decoration: none;
   }
 

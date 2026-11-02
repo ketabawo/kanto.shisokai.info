@@ -16,7 +16,9 @@ const config = {
     prerender: {
       handleHttpError: 'warn',
       handleMissingId: 'warn'
-    }
+    },
+    // 小さいCSSはブロッキングな<link>ではなく<style>に直接インライン化してレンダリングブロックを回避する
+    inlineStyleThreshold: 30000
   }
 };
 

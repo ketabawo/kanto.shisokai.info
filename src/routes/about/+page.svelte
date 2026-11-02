@@ -32,6 +32,14 @@
       ]
     }
   })}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "主宰について", "item": "https://kanto.shisokai.info/about/" }
+    ]
+  })}</script>`}
 </svelte:head>
 
 <section class="hero">
@@ -128,6 +136,11 @@
             <li>
               <a href="https://ketabawo.asia/" target="_blank" rel="noopener noreferrer" class="url-link">
                 ketabawo.asia
+              </a>
+            </li>
+            <li>
+              <a href="https://loto.ketabawo.asia/" target="_blank" rel="noopener noreferrer" class="url-link">
+                loto.ketabawo.asia
               </a>
             </li>
           </ul>

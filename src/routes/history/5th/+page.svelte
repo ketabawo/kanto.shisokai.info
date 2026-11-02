@@ -16,6 +16,15 @@
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "開催履歴", "item": "https://kanto.shisokai.info/history/" },
+      { "@type": "ListItem", "position": 3, "name": event.name, "item": "https://kanto.shisokai.info/history/5th/" }
+    ]
+  })}</script>`}
 </svelte:head>
 
 <section class="pageHero cancelled">

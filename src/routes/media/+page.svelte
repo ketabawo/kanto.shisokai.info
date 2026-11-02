@@ -16,10 +16,11 @@
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "始祖会 Kanto Owners Meeting",
-    "alternateName": "始祖会関東",
+    "@id": "https://kanto.shisokai.info/#organization",
+    "name": "始祖会関東",
     "url": "https://kanto.shisokai.info",
     "logo": "https://kanto.shisokai.info/images/logo.webp",
+    "foundingDate": "2023-09-10",
     "subjectOf": [
       {
         "@type": "CreativeWork",
@@ -35,7 +36,8 @@
           "name": "丸山淳大"
         },
         "image": "https://kanto.shisokai.info/images/media1.webp",
-        "url": "http://www.bunyusha-p.com/book/b677378.html"
+        "url": "http://www.bunyusha-p.com/book/b677378.html",
+        "disambiguatingDescription": "181号・182号にも当日参加車両が特集掲載されています。"
       },
       {
         "@type": "CreativeWork",
@@ -53,6 +55,14 @@
         "image": "https://kanto.shisokai.info/images/media0.webp",
         "url": "https://www.motormagazine.co.jp/_ct/17748614"
       }
+    ]
+  })}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "メディア掲載", "item": "https://kanto.shisokai.info/media/" }
     ]
   })}</script>`}
 </svelte:head>
@@ -82,6 +92,8 @@
             <dd>始祖会 Kanto Owners Meeting 2026 Side-A</dd>
             <dt>撮影・取材者</dt>
             <dd>丸山淳大さま</dd>
+            <dt>備考</dt>
+            <dd>181号・182号にも当日参加車両が特集掲載されています。</dd>
           </dl>
           <a href="http://www.bunyusha-p.com/book/b677378.html" target="_blank" rel="noopener noreferrer" class="mediaLink">
             <span class="material-icons">open_in_new</span>

@@ -17,39 +17,41 @@
   
   let isLoaded = false;
 
-  const totalUniqueUsers = 57;
-  const repeatUsers = 32; // 2回以上参加した人数
+  const totalUniqueUsers = 64;
+  const repeatUsers = 36; // 2回以上参加した人数
   const repeatRate = ((repeatUsers / totalUniqueUsers) * 100).toFixed(1);
-  const perfectAttendance = 9; // 皆勤者数（全5回参加）
+  const perfectAttendance = 8; // 皆勤者数（開催済み全6回参加、中止の5回目を除く）
   const perfectAttendanceRate = ((perfectAttendance / totalUniqueUsers) * 100).toFixed(1);
 
   const eventData = {
-    events: ['鯨x鯱2023', '2024 Side-A', '2024 Side-B', '2025 Side-A', '2026 Side-A'],
-    uniqueUsers: [23, 26, 28, 26, 29],
-    newUsers: [23, 13, 11, 4, 6],
-    returningUsers: [0, 13, 17, 22, 23]
+    events: ['鯨x鯱2023', '2024 Side-A', '2024 Side-B', '2025 Side-A', '2026 Side-A', '2026 Side-B'],
+    uniqueUsers: [23, 26, 28, 26, 29, 25],
+    newUsers: [23, 13, 11, 4, 6, 7],
+    returningUsers: [0, 13, 17, 22, 23, 18]
   };
 
   const prefectureDistribution = {
-    '神奈川県': 18,
-    '東京都': 16,
-    '千葉県': 10,
+    '神奈川県': 20,
+    '東京都': 15,
+    '千葉県': 13,
+    '埼玉県': 4,
     '静岡県': 3,
-    '埼玉県': 3,
+    '大阪府': 2,
     '群馬県': 2,
     '山梨県': 1,
     '長野県': 1,
-    '大阪府': 1,
     '新潟県': 1,
-    '栃木県': 1
+    '栃木県': 1,
+    '茨城県': 1
   };
 
   const participationFrequency = {
-    '1回参加': 25,
-    '2回参加': 11,
-    '3回参加': 8,
-    '4回参加': 4,
-    '5回参加（皆勤）': 9
+    '1回参加': 28,
+    '2回参加': 13,
+    '3回参加': 7,
+    '4回参加': 6,
+    '5回参加': 2,
+    '6回参加（皆勤）': 8
   };
 
   onMount(() => {
@@ -250,14 +252,16 @@
                 'rgba(54, 162, 235, 0.8)',
                 'rgba(255, 206, 86, 0.8)',
                 'rgba(255, 140, 50, 0.8)',
-                'rgba(184, 28, 37, 0.9)'
+                'rgba(184, 28, 37, 0.9)',
+                'rgba(76, 175, 80, 0.9)'
               ],
               borderColor: [
                 'rgb(180, 180, 180)',
                 'rgb(54, 162, 235)',
                 'rgb(255, 206, 86)',
                 'rgb(255, 140, 50)',
-                'rgb(184, 28, 37)'
+                'rgb(184, 28, 37)',
+                'rgb(76, 175, 80)'
               ],
               borderWidth: 2
             }]
@@ -326,7 +330,7 @@
     <h2 class="main-title">参加者統計データ</h2>
     <div class="summary-card">
       <div class="summary-item">
-        <div class="summary-label">総ユニークユーザー数</div>
+        <div class="summary-label">ユニークライダー数</div>
         <div class="summary-value">{totalUniqueUsers}<span style="font-size: 0.5em; font-weight: normal; margin-left: 4px;">人</span></div>
       </div>
       <div class="summary-item">

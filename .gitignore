@@ -18,6 +18,13 @@ Thumbs.db
 !.env.example
 !.env.test
 
+# Google Cloud service account key
+gcp-service-account.json
+
+# ダッシュボードの認証・トークン類(サーバーへは別途FTPで配置)
+static/dashboards/.htpasswd_dashboards
+static/dashboards/config.php
+
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

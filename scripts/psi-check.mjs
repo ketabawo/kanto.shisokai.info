@@ -13,7 +13,27 @@ if (!API_KEY) {
 }
 
 const BASE_URL = 'https://kanto.shisokai.info';
-const PATHS = ['/', '/about/', '/voices/', '/media/', '/faqs/', '/contact/', '/history/', '/history/1st/', '/history/2nd/', '/history/3rd/', '/history/4th/'];
+
+// sitemap.xml取得に失敗した場合のみ使うフォールバック(手動更新が必要、通常は使われない)
+const FALLBACK_PATHS = ['/', '/about/', '/voices/', '/media/', '/faqs/', '/contact/', '/history/', '/history/1st/', '/history/2nd/', '/history/3rd/', '/history/4th/', '/history/5th/', '/history/6th/'];
+
+// 対象ページはsitemap.xmlから自動取得する。ページが増減してもハードコード修正不要。
+async function getSitemapPaths() {
+  try {
+    const res = await fetch(`${BASE_URL}/sitemap.xml`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
+      .map(m => new URL(m[1]).pathname);
+    if (paths.length === 0) throw new Error('sitemap.xmlに<loc>が見つからない');
+    return paths;
+  } catch (err) {
+    console.warn(`[psi-check] sitemap.xml取得に失敗、フォールバックリストを使用: ${err.message}`);
+    return FALLBACK_PATHS;
+  }
+}
+
+const PATHS = await getSitemapPaths();
 const PAGES = PATHS.map(p => ({ name: p, url: `${BASE_URL}${p}` }));
 
 // Usage: node psi-check.mjs [mobile|desktop] [--details] [/path ... | https://...]

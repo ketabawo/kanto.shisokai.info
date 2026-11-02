@@ -13,6 +13,14 @@
   <meta name="twitter:title" content="参加者の声 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
   <meta name="twitter:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。関東圏で開催されるオフ会の雰囲気をお伝えします。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "参加者の声", "item": "https://kanto.shisokai.info/voices/" }
+    ]
+  })}</script>`}
 </svelte:head>
 
 <section class="pageHero">

@@ -20,32 +20,36 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://www.google-analytics.com">
     <script>
-      // Load Google Analytics only after user interaction or 4s delay
+      // dataLayer/gtagはページ読み込み時点ですぐ使えるようにしておく（キューイングのみでネットワーク通信は発生しない）。
+      // 遅延させるのは実際のgtag.jsスクリプト本体の読み込みだけ
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-ERGNMWNJL1', {
+        'send_page_view': true,
+        'anonymize_ip': true
+      });
+      gtag('config', 'AW-18450166454');
+
+      // Load Google Analytics script only after user interaction or 4s delay
       let analyticsLoaded = false;
-      
+
       function loadAnalytics() {
         if (analyticsLoaded) return;
         analyticsLoaded = true;
-        
+
         const script = document.createElement('script');
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ERGNMWNJL1';
         script.async = true;
         document.head.appendChild(script);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-ERGNMWNJL1', {
-          'send_page_view': true,
-          'anonymize_ip': true
-        });
       }
-      
+
       // Load on first user interaction
       ['click', 'scroll', 'keydown', 'touchstart'].forEach(event => {
         document.addEventListener(event, loadAnalytics, { once: true, passive: true });
       });
-      
+
       // Fallback: load after 4 seconds if no interaction
       setTimeout(loadAnalytics, 4000);
     </script>

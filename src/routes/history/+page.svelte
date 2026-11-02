@@ -17,6 +17,14 @@
   <meta name="twitter:title" content="開催履歴 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
   <meta name="twitter:description" content="始祖会 Kanto Owners Meetingの開催履歴。GPZ1000RX・ZX-10オーナーズミーティングの各回の開催情報をご覧いただけます。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "開催履歴", "item": "https://kanto.shisokai.info/history/" }
+    ]
+  })}</script>`}
 </svelte:head>
 
 <section class="pageHero">

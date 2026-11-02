@@ -146,6 +146,14 @@
     "description": "始祖会Kanto Owners Meetingへのお問い合わせページ",
     "url": "https://kanto.shisokai.info/contact/"
   })}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "始祖会TOP", "item": "https://kanto.shisokai.info/" },
+      { "@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://kanto.shisokai.info/contact/" }
+    ]
+  })}</script>`}
   <!-- Google reCAPTCHA -->
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </svelte:head>
@@ -163,6 +171,11 @@
       <p class="contactDescription">
         始祖会関東に関するご質問や取材のご依頼、その他お問い合わせはこちらのフォームからお送りください。<br>障害等でフォームが動作していない場合や数日経っても連絡が無い場合は、お手数ですがその他の連絡方法で再度お願いいたします。
       </p>
+
+      <div class="contactNoticeBox">
+        <span class="material-icons">info</span>
+        <p>10月20日 7:00〜8:25頃、メール送信サービスの障害によりフォームの送信ができない状態が発生しておりました。この時間帯に送信を試みてエラーが出た方は、お手数ですが再度送信をお願いいたします。</p>
+      </div>
 
       <form class="contactForm" on:submit={handleContactSubmit}>
         <div class="formGroup">
@@ -323,6 +336,31 @@
     margin-bottom: 30px;
     line-height: 1.8;
     font-size: 0.9rem;
+  }
+
+  .contactNoticeBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 12px 14px;
+    background-color: #fff8e1;
+    border: 1px solid #ffca28;
+    border-radius: 6px;
+    text-align: left;
+  }
+
+  .contactNoticeBox .material-icons {
+    color: #f9a825;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contactNoticeBox p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #5d4a00;
   }
 
   .dividerOr {
