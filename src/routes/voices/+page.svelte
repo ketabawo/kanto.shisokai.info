@@ -1,17 +1,17 @@
 <svelte:head>
   <title>参加者の声 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。関東圏で開催されるオフ会の雰囲気をお伝えします。">
+  <meta name="description" content="GPZ1000RX（鯨）・ZX-10（鯱）オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。初参加の感想からリピーターの声まで、関東圏で開催されるオフ会のリアルな雰囲気をお伝えします。毎回新しい出会いが生まれています。">
   <link rel="canonical" href="https://kanto.shisokai.info/voices/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/voices/">
   <meta property="og:title" content="参加者の声 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。関東圏で開催されるオフ会の雰囲気をお伝えします。">
+  <meta property="og:description" content="GPZ1000RX（鯨）・ZX-10（鯱）オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。初参加の感想からリピーターの声まで、関東圏で開催されるオフ会のリアルな雰囲気をお伝えします。毎回新しい出会いが生まれています。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="参加者の声 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。関東圏で開催されるオフ会の雰囲気をお伝えします。">
+  <meta name="twitter:description" content="GPZ1000RX（鯨）・ZX-10（鯱）オーナーズミーティング「始祖会」に参加された方々の感想やコメントをご紹介。初参加の感想からリピーターの声まで、関東圏で開催されるオフ会のリアルな雰囲気をお伝えします。毎回新しい出会いが生まれています。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -150,7 +150,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

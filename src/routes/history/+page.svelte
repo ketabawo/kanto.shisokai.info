@@ -4,18 +4,18 @@
 
 <svelte:head>
   <title>開催履歴 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="始祖会 Kanto Owners Meetingの開催履歴。GPZ1000RX・ZX-10オーナーズミーティングの各回の開催情報をご覧いただけます。">
+  <meta name="description" content="始祖会 Kanto Owners Meetingの開催履歴。2023年の第1回から現在までの各回の開催日・場所・参加者一覧・当日の様子をまとめてご覧いただけます。">
   <link rel="canonical" href="https://kanto.shisokai.info/history/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/history/">
   <meta property="og:title" content="開催履歴 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="始祖会 Kanto Owners Meetingの開催履歴。GPZ1000RX・ZX-10オーナーズミーティングの各回の開催情報をご覧いただけます。">
+  <meta property="og:description" content="始祖会 Kanto Owners Meetingの開催履歴。2023年の第1回から現在までの各回の開催日・場所・参加者一覧・当日の様子をまとめてご覧いただけます。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="開催履歴 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="始祖会 Kanto Owners Meetingの開催履歴。GPZ1000RX・ZX-10オーナーズミーティングの各回の開催情報をご覧いただけます。">
+  <meta name="twitter:description" content="始祖会 Kanto Owners Meetingの開催履歴。2023年の第1回から現在までの各回の開催日・場所・参加者一覧・当日の様子をまとめてご覧いただけます。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -37,7 +37,7 @@
 <section class="section">
   <div class="container">
     <div class="eventGrid">
-      {#each events as event}
+      {#each [...events].reverse() as event}
         <a
           href="/history/{event.id}/"
           class="eventCard"
@@ -76,7 +76,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

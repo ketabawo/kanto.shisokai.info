@@ -15,6 +15,9 @@
   // reCAPTCHA サイトキー
   const RECAPTCHA_SITE_KEY = '6LfC-JwrAAAAAGbc_p5DwtHvO_TFVFfJ32kZzaiD';
 
+  // 障害等のお知らせ表示フラグ（次回使う時にtrueにして.contactNoticeBox内の文言を書き換える）
+  const SHOW_CONTACT_NOTICE = false;
+
   async function handleContactSubmit(event: Event) {
     event.preventDefault();
     isSubmitting = true;
@@ -126,18 +129,18 @@
 
 <svelte:head>
   <title>お問い合わせ | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングに関するご質問・ご要望はこちらから。">
+  <meta name="description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングへの参加に関するご質問・ご要望、取材のご相談などはフォームよりお気軽にどうぞ。">
   <link rel="canonical" href="https://kanto.shisokai.info/contact/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/contact/">
   <meta property="og:title" content="お問い合わせ | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングに関するご質問・ご要望はこちらから。">
+  <meta property="og:description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングへの参加に関するご質問・ご要望、取材のご相談などはフォームよりお気軽にどうぞ。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="お問い合わせ | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングに関するご質問・ご要望はこちらから。">
+  <meta name="twitter:description" content="始祖会Kanto Owners Meetingへのお問い合わせページ。GPZ1000RX・ZX-10オーナーズミーティングへの参加に関するご質問・ご要望、取材のご相談などはフォームよりお気軽にどうぞ。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -172,10 +175,12 @@
         始祖会関東に関するご質問や取材のご依頼、その他お問い合わせはこちらのフォームからお送りください。<br>障害等でフォームが動作していない場合や数日経っても連絡が無い場合は、お手数ですがその他の連絡方法で再度お願いいたします。
       </p>
 
+      {#if SHOW_CONTACT_NOTICE}
       <div class="contactNoticeBox">
         <span class="material-icons">info</span>
         <p>10月20日 7:00〜8:25頃、メール送信サービスの障害によりフォームの送信ができない状態が発生しておりました。この時間帯に送信を試みてエラーが出た方は、お手数ですが再度送信をお願いいたします。</p>
       </div>
+      {/if}
 
       <form class="contactForm" on:submit={handleContactSubmit}>
         <div class="formGroup">
@@ -291,7 +296,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

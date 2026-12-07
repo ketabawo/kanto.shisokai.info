@@ -1,17 +1,17 @@
 <svelte:head>
   <title>メディア掲載 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。雑誌等での取材・掲載情報をまとめています。">
+  <meta name="description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。カワサキバイクマガジン掲載など雑誌・YouTube取材の情報をまとめています。取材のご相談もお待ちしています。">
   <link rel="canonical" href="https://kanto.shisokai.info/media/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/media/">
   <meta property="og:title" content="メディア掲載 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。雑誌等での取材・掲載情報をまとめています。">
+  <meta property="og:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。カワサキバイクマガジン掲載など雑誌・YouTube取材の情報をまとめています。取材のご相談もお待ちしています。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="メディア掲載 | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。雑誌等での取材・掲載情報をまとめています。">
+  <meta name="twitter:description" content="GPZ1000RX・ZX-10オーナーズミーティング「始祖会」のメディア掲載実績。カワサキバイクマガジン掲載など雑誌・YouTube取材の情報をまとめています。取材のご相談もお待ちしています。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -141,7 +141,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

@@ -64,4 +64,10 @@ export const events: Event[] = [
     image: '/images/history/2026/index-card-b.webp',
     detailImage: '/images/history/2026/detail-b.webp',
   },
+  {
+    id: '8th',
+    name: '始祖会 Kanto Owners Meeting 2027 side-A',
+    date: '2027/05/02',
+    location: 'ライダーズベースリバティ',
+  },
 ];

@@ -71,12 +71,12 @@
 
 <svelte:head>
   <title>{event.name} | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="{event.date}開催、{event.name}の参加者一覧と開催情報。">
+  <meta name="description" content="{event.date}、{event.location}で開催した{event.name}の参加者一覧・参加車両（GPZ1000RX・ZX-10）・当日の様子をご紹介。始祖会は春と秋に開催するオーナーズミーティングです。">
   <link rel="canonical" href="https://kanto.shisokai.info/history/7th/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/history/7th/">
   <meta property="og:title" content="{event.name} | 始祖会">
-  <meta property="og:description" content="{event.date}開催、{event.name}の参加者一覧と開催情報。">
+  <meta property="og:description" content="{event.date}、{event.location}で開催した{event.name}の参加者一覧・参加車両（GPZ1000RX・ZX-10）・当日の様子をご紹介。始祖会は春と秋に開催するオーナーズミーティングです。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
@@ -136,10 +136,10 @@
     <div class="recapCard">
       <p class="recapHeading"><span class="material-icons">edit_note</span>開催レポート</p>
       <p class="recapText">週前半の天気予報だとちょっと微妙でしたが、晴れ男が多かったのか晴天に恵まれ無事開催できました。<br>
-      今回もカワサキバイクマガジンさまの取材も入り（2026年12月1日発売号に掲載予定、参加者購入必達でｗ）、さらには初参加者が7名と主宰冥利に尽きる回となりました。<br>
+      今回もカワサキバイクマガジンさまの取材も入り（2027年2月1日発売号に掲載予定、参加者購入必達でｗ）、さらには初参加者が7名と主宰冥利に尽きる回となりました。<br>
       茨城からの初参加に加え、なにげに皆勤参加＋最西参加という名を欲しいままにしてたSさんから最西参加タイトルを奪う猛者の初参加も特筆でしょうか。</p>
       <p class="recapText">会場提供いただいた、リバティさま、そして参加いただいた皆様、ありがとうございました！<br>
-      次回は2027年5月予定です。</p>
+      次回は2027年5月2日（日）に決定しました！</p>
     </div>
 
     <div class="milestoneBox">
@@ -249,7 +249,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

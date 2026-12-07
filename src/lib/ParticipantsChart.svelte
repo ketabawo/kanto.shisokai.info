@@ -11,7 +11,7 @@
 
   // 参加者数データ（実際のデータ）
   const participantData = {
-    labels: ['鯨x鯱2023', '2024 Side-A', '2024 Side-B', '2025 Side-A', '2026 Side-A', '2026 Side-B'],
+    labels: ['2023', '2024-A', '2024-B', '2025-A', '2026-A', '2026-B'],
     datasets: [
       {
         label: 'GPZ1000RX',

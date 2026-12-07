@@ -14,18 +14,18 @@
 
 <svelte:head>
   <title>プライバシーポリシー | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報、利用目的、外部サービスの利用についてご確認いただけます。">
+  <meta name="description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報と利用目的、EmailJS・Google reCAPTCHA・Google Analyticsなど外部サービスの利用状況についてご確認いただけます。">
   <link rel="canonical" href="https://kanto.shisokai.info/privacy/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/privacy/">
   <meta property="og:title" content="プライバシーポリシー | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報、利用目的、外部サービスの利用についてご確認いただけます。">
+  <meta property="og:description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報と利用目的、EmailJS・Google reCAPTCHA・Google Analyticsなど外部サービスの利用状況についてご確認いただけます。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="プライバシーポリシー | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報、利用目的、外部サービスの利用についてご確認いただけます。">
+  <meta name="twitter:description" content="始祖会関東公式サイトにおける個人情報の取り扱いについて説明します。参加申し込みフォームで取得する情報と利用目的、EmailJS・Google reCAPTCHA・Google Analyticsなど外部サービスの利用状況についてご確認いただけます。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -150,7 +150,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

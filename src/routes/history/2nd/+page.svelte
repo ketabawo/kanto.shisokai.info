@@ -12,12 +12,12 @@
 
 <svelte:head>
   <title>{event.name} | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="{event.date}開催、{event.name}の参加者一覧と開催情報。">
+  <meta name="description" content="{event.date}、{event.location}で開催した{event.name}の参加者一覧・参加車両（GPZ1000RX・ZX-10）・当日の様子をご紹介。始祖会は春と秋に開催するオーナーズミーティングです。">
   <link rel="canonical" href="https://kanto.shisokai.info/history/2nd/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/history/2nd/">
   <meta property="og:title" content="{event.name} | 始祖会">
-  <meta property="og:description" content="{event.date}開催、{event.name}の参加者一覧と開催情報。">
+  <meta property="og:description" content="{event.date}、{event.location}で開催した{event.name}の参加者一覧・参加車両（GPZ1000RX・ZX-10）・当日の様子をご紹介。始祖会は春と秋に開催するオーナーズミーティングです。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
@@ -117,7 +117,7 @@
 
 <style>
   .pageHero {
-    background: linear-gradient(135deg, #eb1000 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(235, 16, 0, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: #fff;
     padding: 60px 0;
     text-align: center;

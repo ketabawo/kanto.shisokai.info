@@ -1,5 +1,11 @@
 https://kanto.shisokai.info/
 https://kanto.shisokai.info/about/
+https://kanto.shisokai.info/about/parts/
+https://kanto.shisokai.info/about/parts/item-1/
+https://kanto.shisokai.info/about/parts/item-2/
+https://kanto.shisokai.info/about/parts/item-3/
+https://kanto.shisokai.info/about/parts/item-4/
+https://kanto.shisokai.info/about/parts/item-5/
 https://kanto.shisokai.info/voices/
 https://kanto.shisokai.info/media/
 https://kanto.shisokai.info/faqs/
@@ -12,4 +18,5 @@ https://kanto.shisokai.info/history/4th/
 https://kanto.shisokai.info/history/5th/
 https://kanto.shisokai.info/history/6th/
 https://kanto.shisokai.info/history/7th/
+https://kanto.shisokai.info/history/8th/
 https://kanto.shisokai.info/privacy/

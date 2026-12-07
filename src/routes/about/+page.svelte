@@ -1,20 +1,21 @@
 <script lang="ts">
+  let ambitionLightboxOpen = false;
 </script>
 
 <svelte:head>
   <title>主宰について | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング</title>
-  <meta name="description" content="始祖会関東主宰 ketabawo の紹介ページ。GPZ1000RX（ZXT00A/鯨）とZX-10（ZXT00B/鯱）オーナーズミーティングを運営。">
+  <meta name="description" content="始祖会関東主宰 ketabawo の紹介ページ。ZX-10（ZXT00B/鯱）オーナーで、2023年にGPZ1000RX（ZXT00A/鯨）とZX-10オーナー同士の交流を目的に始祖会関東を立ち上げました。経歴や愛車についてもご紹介。">
   <link rel="canonical" href="https://kanto.shisokai.info/about/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanto.shisokai.info/about/">
   <meta property="og:title" content="主宰について | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta property="og:description" content="始祖会関東主宰 ketabawo の紹介ページ。GPZ1000RX（ZXT00A/鯨）とZX-10（ZXT00B/鯱）オーナーズミーティングを運営。">
+  <meta property="og:description" content="始祖会関東主宰 ketabawo の紹介ページ。ZX-10（ZXT00B/鯱）オーナーで、2023年にGPZ1000RX（ZXT00A/鯨）とZX-10オーナー同士の交流を目的に始祖会関東を立ち上げました。経歴や愛車についてもご紹介。">
   <meta property="og:image" content="https://kanto.shisokai.info/images/OGP.png">
   <meta property="og:site_name" content="始祖会 Kanto Owners Meeting">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="主宰について | 始祖会 GPZ1000RX・ZX-10 オーナーズミーティング">
-  <meta name="twitter:description" content="始祖会関東主宰 ketabawo の紹介ページ。GPZ1000RX（ZXT00A/鯨）とZX-10（ZXT00B/鯱）オーナーズミーティングを運営。">
+  <meta name="twitter:description" content="始祖会関東主宰 ketabawo の紹介ページ。ZX-10（ZXT00B/鯱）オーナーで、2023年にGPZ1000RX（ZXT00A/鯨）とZX-10オーナー同士の交流を目的に始祖会関東を立ち上げました。経歴や愛車についてもご紹介。">
   <meta name="twitter:image" content="https://kanto.shisokai.info/images/OGP.png">
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -84,10 +85,17 @@
         <div class="profile-description">
           <p>
             のめり込むと気が済むまで掘り下げないとダメなタイプです。<br>
-            嫌いな単語はフルカスタム。<br>
+            嫌いな単語はフルカスタム。
+          </p>
+          <p>
+            いずれ引退を余儀なくされた時に始祖会の運営と弍号機さんを引き継いでくれる猛者の出現を密かに望んでる（謎）
+          </p>
+          <p>
             飲食に特化したコンサルティングベンチャーでSEOエンジニアを経てフロントエンドエンジニアとして働くもAIさんの台頭で命の危険を感じている（謎）<br>
-            バイクの他にゲームやアニメも好きだったりする。
-            <br>
+            ウェブサイトの構築・運用・集客等、相談に乗れますので気軽に声かけてください。
+          </p>
+          <p>
+            バイクの他にゲームやアニメ、都市伝説も好きだったりソルトルアーフィッシングもそこそこ。<br>
             ツーリングとかあれば誘ってください。
           </p>
         </div>
@@ -104,14 +112,36 @@
             </tr>
             <tr>
               <th>好きな有名人</th>
-              <td>佐藤竹善、澤野弘之、浜田省吾、Aimer<br>日笠陽子、小山力也、坂本真綾、子安武人、小清水亜美<br>阿部寛、阿部サダヲ、ジェイソン・ステイサム、弥生みづき（謎）</td>
+              <td>佐藤竹善、澤野弘之、浜田省吾、Aimer<br>日笠陽子、小山力也、坂本真綾、子安武人、小清水亜美<br>阿部寛、阿部サダヲ、角由紀子、弥生みづき（謎）<br>ハッピーマックスみしま（？）</td>
             </tr>
             <tr>
               <th>好きなゲーム</th>
               <td>オープンワールド全般、フロムゲーやモンハンなど</td>
             </tr>
+            <tr>
+              <th>野望</th>
+              <td>
+                こんな施設を作ってバイク乗り・釣り人・旅人が集まれる場所を作りたい（妄想）
+                <button type="button" class="ambition-image-button" on:click={() => (ambitionLightboxOpen = true)} aria-label="野望イメージを拡大表示">
+                  <img src="/images/kb-station-ambition.webp" alt="野望イメージ: KBステーション(カフェ&ガレージ&ライフベース)の完成イメージ" class="ambition-image" loading="lazy" />
+                </button>
+                あとは自力でLOTOで5億当てるか共感してくれる大富豪さんの資金提供を待つのみ（謎）
+              </td>
+            </tr>
           </tbody>
         </table>
+
+        <div class="divider"></div>
+
+        <div class="links-section">
+          <h3 class="section-subtitle">放出品コーナー</h3>
+          <p class="parts-note">
+            使わなくなった部品を譲るコーナーです（始祖会参加経験者限定）。
+          </p>
+          <a href="/about/parts/" class="url-link">
+            主宰の放出品コーナーを見る
+          </a>
+        </div>
 
         <div class="divider"></div>
 
@@ -150,9 +180,25 @@
   </div>
 </section>
 
+{#if ambitionLightboxOpen}
+  <div
+    class="lightbox-overlay"
+    role="button"
+    tabindex="0"
+    aria-label="閉じる"
+    on:click={() => (ambitionLightboxOpen = false)}
+    on:keydown={(e) => e.key === 'Escape' && (ambitionLightboxOpen = false)}
+  >
+    <button type="button" class="lightbox-close" aria-label="閉じる" on:click={() => (ambitionLightboxOpen = false)}>
+      <span class="material-icons">close</span>
+    </button>
+    <img src="/images/kb-station-ambition.webp" alt="野望イメージ: KBステーション(カフェ&ガレージ&ライフベース)の完成イメージ" class="lightbox-image" />
+  </div>
+{/if}
+
 <style>
   .hero {
-    background: linear-gradient(135deg, #b81c25 0%, #c00000 100%);
+    background: linear-gradient(135deg, rgba(184, 28, 37, 0.88) 0%, rgba(192, 0, 0, 0.92) 100%), url('/images/hero-bg0.webp') center/cover no-repeat;
     color: white;
     padding: 80px 0 60px;
     text-align: center;
@@ -190,11 +236,13 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     display: flex;
+    flex-direction: column;
     gap: 0;
   }
 
   .profile-image-section {
-    width: 400px;
+    width: 100%;
+    height: 320px;
     background: #f8f8f8;
     display: flex;
     align-items: center;
@@ -284,13 +332,79 @@
     font-size: 0.9rem;
     line-height: 1.5;
     color: #444;
-    margin: 0;
+    margin: 0 0 5px 0;
+  }
+
+  .profile-description p:last-child {
+    margin-bottom: 0;
   }
 
   .profile-details {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 0;
+  }
+
+  .ambition-image-button {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .ambition-image {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .ambition-image-button:hover .ambition-image {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
   }
 
   .profile-details th {
@@ -353,6 +467,12 @@
     word-break: break-all;
   }
 
+  .parts-note {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0 0 8px;
+  }
+
   .url-link:hover {
     color: #4169e1;
     text-decoration: underline;
@@ -375,12 +495,7 @@
       padding: 40px 20px;
     }
 
-    .profile-card {
-      flex-direction: column;
-    }
-
     .profile-image-section {
-      width: 100%;
       height: 200px;
     }
 

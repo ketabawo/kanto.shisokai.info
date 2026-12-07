@@ -41,3 +41,7 @@ else
     echo "❌ FTPアップロードに失敗しました"
     exit 1
 fi
+
+# IndexNow通知(Bing/Yandex等へ更新を即時通知)
+echo "📡 IndexNowに通知中..."
+node scripts/indexnow-ping.mjs

@@ -11,7 +11,7 @@
   // 管理用ページ(ダッシュボード等)ではスポンサー枠・関連サイト・SNSシェアを非表示にする
   $: isAdminPage = $page.url.pathname.startsWith('/dashboards');
 
-  // 募集の受付状態（false = 募集終了、true = 受付中）
+  // 募集の受付状態（false = 募集終了、true = 受付中）。/history/8th/・TOPのENTRY_OPENと手動で合わせる
   const ENTRY_OPEN = false;
 
   let countdownText = '';
@@ -39,7 +39,7 @@
   }
 
   function updateCountdown() {
-    const deadline = new Date('2026-11-01T06:00:00+09:00'); // 2026年11月1日 朝6時（JST）
+    const deadline = new Date('2027-05-02T07:00:00+09:00'); // 第8回の仮締切。確定時に8thページと合わせる
     const now = new Date();
     const diff = deadline.getTime() - now.getTime();
 
@@ -67,16 +67,15 @@
     const countdownInterval = setInterval(updateCountdown, 60000); // Update every minute
 
 
-    // スクロール監視でフローティングボタンの表示制御
-    const featuresSection = document.querySelector('.featuresGrid');
+    // スクロール監視でフローティングボタンの表示制御（/history/8th/ のpageHeroを過ぎたら表示）
+    const heroSection = document.querySelector('.pageHero');
     function handleScroll() {
-      if (featuresSection && featuresSection instanceof HTMLElement) {
-        const featureTop = featuresSection.offsetTop;
+      if (heroSection && heroSection instanceof HTMLElement) {
+        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
         const scrollY = window.scrollY || window.pageYOffset;
         const headerHeight = 120; // ヘッダー高さを考慮
 
-        // featuresセクション上部より下にスクロールしたら表示
-        showFloatingButton = scrollY >= (featureTop - headerHeight);
+        showFloatingButton = scrollY >= (heroBottom - headerHeight);
       }
     }
 
@@ -110,6 +109,7 @@
       <div class="siteHeader__content">
       <a href="/" class="siteLogo">
         <div><img src="/images/logo.webp" alt="始祖会/SHISOKAI" class="siteLogo__image" width="484" height="105" /></div>
+        <span class="siteLogo__region">関東</span>
       </a>
       <button class="menuToggle" class:menuToggle--open={isMenuOpen} on:click={toggleMenu} aria-label="メニューを開く">
         <span class="menuToggle__line"></span>
@@ -121,29 +121,33 @@
           <span class="navMenu__icon material-icons">home</span>
           <span class="navMenu__text">ホーム</span>
         </a></li>
-        <li class="navMenu__item"><a href="/about/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/about/'} on:click={closeMenu}>
-          <span class="navMenu__icon material-icons">person</span>
-          <span class="navMenu__text">主宰について</span>
-        </a></li>
-        <li class="navMenu__item"><a href="/voices/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/voices/'} on:click={closeMenu}>
-          <span class="navMenu__icon material-icons">forum</span>
-          <span class="navMenu__text">参加者の声</span>
+        <li class="navMenu__item"><a href="/history/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname.startsWith('/history/')} on:click={closeMenu}>
+          <span class="navMenu__icon material-icons">history</span>
+          <span class="navMenu__text">開催履歴</span>
         </a></li>
         <li class="navMenu__item"><a href="/media/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/media/'} on:click={closeMenu}>
           <span class="navMenu__icon material-icons">article</span>
           <span class="navMenu__text">メディア掲載</span>
         </a></li>
+        <li class="navMenu__item"><a href="/voices/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/voices/'} on:click={closeMenu}>
+          <span class="navMenu__icon material-icons">forum</span>
+          <span class="navMenu__text">参加者の声</span>
+        </a></li>
         <li class="navMenu__item"><a href="/faqs/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/faqs/'} on:click={closeMenu}>
           <span class="navMenu__icon material-icons">help_outline</span>
           <span class="navMenu__text">よくある質問</span>
         </a></li>
-        <li class="navMenu__item"><a href="/history/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname.startsWith('/history/')} on:click={closeMenu}>
-          <span class="navMenu__icon material-icons">history</span>
-          <span class="navMenu__text">開催履歴</span>
+        <li class="navMenu__item"><a href="/about/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/about/'} on:click={closeMenu}>
+          <span class="navMenu__icon material-icons">person</span>
+          <span class="navMenu__text">主宰について</span>
         </a></li>
         <li class="navMenu__item"><a href="/contact/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/contact/'} on:click={closeMenu}>
           <span class="navMenu__icon material-icons">mail</span>
           <span class="navMenu__text">お問い合わせ</span>
+        </a></li>
+        <li class="navMenu__item"><a href="/privacy/" class="navMenu__link" class:navMenu__link--active={$page.url.pathname === '/privacy/'} on:click={closeMenu}>
+          <span class="navMenu__icon material-icons">policy</span>
+          <span class="navMenu__text">プライバシーポリシー</span>
         </a></li>
       </ul>
     </div>
@@ -155,7 +159,7 @@
 </main>
 
 <!-- フローティング参加表明ボタンとカウントダウン（ホームページでfeatures以降に表示） -->
-{#if ENTRY_OPEN && $page.url.pathname === '/' && showFloatingButton}
+{#if ENTRY_OPEN && $page.url.pathname === '/history/8th/' && showFloatingButton}
 <div class="floatingContainer" transition:fly="{{ y: 50, duration: 400 }}">
   <!-- カウントダウン吹き出し -->
   {#if countdownText}
@@ -188,8 +192,8 @@
       <a href="http://cafedoor.jp/" target="_blank" rel="noopener noreferrer">
         <img src="/images/banner-door.webp" alt="cafe door" class="sponsorSection__banner" width="300" height="100" />
       </a>
-      <a href="https://www.coregarage-japan.com/" target="_blank" rel="noopener noreferrer">
-        <img src="/images/banner-coregarage.webp" alt="Core Garage" class="sponsorSection__banner" width="300" height="100" />
+      <a href="https://riberty.re-one.net/" target="_blank" rel="noopener noreferrer">
+        <img src="/images/banner-riberty.webp" alt="Bike Life Liberty" class="sponsorSection__banner" width="300" height="100" />
       </a>
     </div>
   </div>
@@ -234,6 +238,12 @@
       <a href="https://zx10.web.fc2.com/" target="_blank" rel="noopener noreferrer">
         <img src="/images/banner-zx10file.webp" alt="ZX-10 FILE｜カワサキ ZX-10 オーナーズサイト" class="relatedSection__banner" width="600" height="110" />
       </a>
+      <a href="https://www.coregarage-japan.com/" target="_blank" rel="noopener noreferrer">
+        <img src="/images/banner-coregarage.webp" alt="Core Garage" class="relatedSection__banner" width="330" height="110" />
+      </a>
+      <a href="https://fromneighbor.xxxxxxxx.jp/top.html" target="_blank" rel="noopener noreferrer">
+        <img src="/images/banner-fromneighbor.jpg" alt="From Neighbor｜LED Custom Shop" class="relatedSection__banner" width="160" height="53" />
+      </a>
     </div>
   </div>
 </section>
@@ -246,7 +256,7 @@
       <div class="shareButtons">
         <!-- X (Twitter) -->
         <a
-          href="https://twitter.com/intent/tweet?text={encodeURIComponent('始祖会 Kanto Owners Meeting 2026 Side-B\nGPZ1000RX & ZX-10オーナーズミーティング\n2026年11月1日(日) 9:00-11:00\n')}&url={encodeURIComponent('https://kanto.shisokai.info')}&hashtags={encodeURIComponent('始祖会,GPZ1000RX,ZX10,バイク')}"
+          href="https://twitter.com/intent/tweet?text={encodeURIComponent('始祖会 Kanto Owners Meeting 2027 Side-A\nGPZ1000RX & ZX-10オーナーズミーティング\n2027年5月2日(日) 9:00-11:00\n')}&url={encodeURIComponent('https://kanto.shisokai.info/history/8th/')}&hashtags={encodeURIComponent('始祖会,GPZ1000RX,ZX10,バイク')}"
           target="_blank"
           rel="noopener noreferrer"
           class="shareButton shareX"
@@ -262,9 +272,9 @@
           on:click={() => {
             navigator.share ? 
               navigator.share({
-                title: '始祖会 Kanto Owners Meeting 2026 Side-B',
+                title: '始祖会 Kanto Owners Meeting 2027 Side-A',
                 text: 'GPZ1000RX & ZX-10オーナーズミーティング',
-                url: 'https://kanto.shisokai.info'
+                url: 'https://kanto.shisokai.info/history/8th/'
               }) :
               alert('Instagramストーリーズでシェアするには、スマートフォンからアクセスしてスクリーンショットを撮影してください。');
           }}
@@ -308,11 +318,11 @@
     <nav class="footerNav">
       <ul class="footerNav__list">
         <li><a href="/">始祖会TOP</a></li>
-        <li><a href="/about/">主宰について</a></li>
-        <li><a href="/voices/">参加者の声</a></li>
         <li><a href="/history/">開催履歴</a></li>
         <li><a href="/media/">メディア掲載</a></li>
+        <li><a href="/voices/">参加者の声</a></li>
         <li><a href="/faqs/">よくある質問</a></li>
+        <li><a href="/about/">主宰について</a></li>
         <li><a href="/contact/">お問い合わせ</a></li>
         <li><a href="/privacy/">プライバシーポリシー</a></li>
       </ul>
@@ -364,6 +374,10 @@
   }
 
   .siteLogo:hover {
+    text-decoration: none;
+  }
+
+  .siteLogo:hover .siteLogo__image {
     opacity: 0.8;
   }
 
@@ -377,6 +391,34 @@
     width: auto;
     object-fit: contain;
     display: block;
+  }
+
+  .siteLogo__region {
+    margin-left: 10px;
+    padding: 2px 10px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 0.05em;
+    transition: all 0.25s ease;
+  }
+
+  .siteLogo:hover .siteLogo__region {
+    background: linear-gradient(135deg, #eb1000 0%, #b81c25 100%);
+    border-color: #b81c25;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(235, 16, 0, 0.4);
+  }
+
+  @media (max-width: 600px) {
+    .siteLogo__region {
+      margin-left: 6px;
+      padding: 1px 7px;
+      font-size: 0.7rem;
+    }
   }
 
 
@@ -553,6 +595,43 @@
   .relatedSection__banner:hover {
     transform: scale(1.05);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  @media (max-width: 600px) {
+    .sponsorSection {
+      padding: 20px 0;
+    }
+
+    .sponsorSection__banners {
+      gap: 10px;
+    }
+
+    .sponsorSection__banner {
+      width: 140px;
+      height: 47px;
+    }
+
+    .sponsorInfo {
+      position: static;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .relatedSection {
+      padding: 0 0 20px;
+    }
+
+    .relatedSection__title {
+      margin-bottom: 10px;
+    }
+
+    .relatedSection__banners {
+      gap: 10px;
+    }
+
+    .relatedSection__banner {
+      height: 34px;
+    }
   }
 
   .helpIcon {

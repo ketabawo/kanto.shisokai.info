@@ -20,6 +20,25 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://www.google-analytics.com">
     <script>
+      // URLに ?ga_optout=1 を付けて一度アクセスするとlocalStorageにフラグが残り、
+      // 以後そのブラウザからのアクセスはGA4/Google Adsの計測から除外される。?ga_optout=0で解除。
+      (function() {
+        try {
+          var params = new URLSearchParams(location.search);
+          if (params.has('ga_optout')) {
+            if (params.get('ga_optout') === '0') {
+              localStorage.removeItem('ga_optout');
+            } else {
+              localStorage.setItem('ga_optout', '1');
+            }
+          }
+          if (localStorage.getItem('ga_optout') === '1') {
+            window['ga-disable-G-ERGNMWNJL1'] = true;
+            window['ga-disable-AW-18450166454'] = true;
+          }
+        } catch (e) {}
+      })();
+
       // dataLayer/gtagはページ読み込み時点ですぐ使えるようにしておく（キューイングのみでネットワーク通信は発生しない）。
       // 遅延させるのは実際のgtag.jsスクリプト本体の読み込みだけ
       window.dataLayer = window.dataLayer || [];
@@ -38,6 +57,10 @@
       function loadAnalytics() {
         if (analyticsLoaded) return;
         analyticsLoaded = true;
+
+        try {
+          if (localStorage.getItem('ga_optout') === '1') return;
+        } catch (e) {}
 
         const script = document.createElement('script');
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ERGNMWNJL1';
