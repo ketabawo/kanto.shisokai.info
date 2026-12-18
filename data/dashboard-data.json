@@ -1,59 +1,59 @@
 {
-  "generatedAt": "2026-12-17T20:27:38.781Z",
+  "generatedAt": "2026-12-18T20:27:44.859Z",
   "mobile": {
     "latestScores": [
       {
         "name": "/",
-        "performance": 94,
+        "performance": 97,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100
       },
       {
         "name": "/about/",
-        "performance": 84,
+        "performance": 81,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/",
-        "performance": 83,
+        "performance": 84,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/item-1/",
-        "performance": 88,
+        "performance": 85,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/item-2/",
-        "performance": 88,
+        "performance": 89,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/item-3/",
-        "performance": 90,
+        "performance": 85,
         "accessibility": 96,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/item-4/",
-        "performance": 86,
+        "performance": 83,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/about/parts/item-5/",
-        "performance": 83,
+        "performance": 87,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 100
@@ -67,7 +67,7 @@
       },
       {
         "name": "/media/",
-        "performance": 92,
+        "performance": 85,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
@@ -81,7 +81,7 @@
       },
       {
         "name": "/contact/",
-        "performance": 77,
+        "performance": 75,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100
@@ -95,21 +95,21 @@
       },
       {
         "name": "/history/6th/",
-        "performance": 56,
+        "performance": 59,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100
       },
       {
         "name": "/history/7th/",
-        "performance": 76,
+        "performance": 77,
         "accessibility": 90,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/history/8th/",
-        "performance": 89,
+        "performance": 85,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
@@ -123,28 +123,28 @@
       },
       {
         "name": "/history/4th/",
-        "performance": 81,
+        "performance": 80,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/history/3rd/",
-        "performance": 86,
+        "performance": 82,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/history/2nd/",
-        "performance": 86,
+        "performance": 82,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
         "name": "/history/1st/",
-        "performance": 86,
+        "performance": 81,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
@@ -161,16 +161,9 @@
       {
         "cat": "Perf",
         "severity": "low",
-        "fixable": "EXTERNAL",
-        "title": "Total Blocking Time",
-        "pages": "/, /contact/, /history/6th/"
-      },
-      {
-        "cat": "Perf",
-        "severity": "low",
         "fixable": "FIXABLE",
         "title": "Speed Index",
-        "pages": "/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /history/6th/, /history/7th/, /history/8th/, /history/4th/"
+        "pages": "/, /history/6th/, /history/7th/, /history/8th/, /history/1st/"
       },
       {
         "cat": "Perf",
@@ -184,7 +177,7 @@
         "severity": "low",
         "fixable": "EXTERNAL",
         "title": "Font display",
-        "pages": "/, /contact/, /history/8th/"
+        "pages": "/, /contact/, /history/6th/, /history/8th/"
       },
       {
         "cat": "Perf",
@@ -209,10 +202,10 @@
       },
       {
         "cat": "Perf",
-        "severity": "mid",
+        "severity": "good",
         "fixable": "EXTERNAL",
         "title": "Max Potential First Input Delay",
-        "pages": "/, /about/, /contact/, /history/6th/, /history/8th/"
+        "pages": "/, /about/parts/, /faqs/, /contact/, /history/6th/, /history/8th/, /history/1st/"
       },
       {
         "cat": "Perf",
@@ -227,13 +220,6 @@
         "fixable": "EXTERNAL",
         "title": "Reduce unused JavaScript",
         "pages": "/, /contact/, /history/6th/, /history/7th/, /history/8th/, /history/4th/, /history/3rd/, /history/2nd/, /history/1st/"
-      },
-      {
-        "cat": "Perf",
-        "severity": "high",
-        "fixable": "EXTERNAL",
-        "title": "Minimize main-thread work",
-        "pages": "/, /history/6th/"
       },
       {
         "cat": "A11y",
@@ -275,7 +261,7 @@
         "severity": "good",
         "fixable": "FIXABLE",
         "title": "Cumulative Layout Shift",
-        "pages": "/about/parts/, /history/6th/, /history/7th/, /history/5th/, /history/4th/, /history/3rd/, /history/2nd/, /history/1st/"
+        "pages": "/about/parts/, /history/6th/, /history/7th/, /history/8th/, /history/5th/, /history/4th/, /history/3rd/, /history/2nd/"
       },
       {
         "cat": "A11y",
@@ -290,6 +276,13 @@
         "fixable": "FIXABLE",
         "title": "Touch targets do not have sufficient size or spacing.",
         "pages": "/about/parts/item-1/, /about/parts/item-2/, /about/parts/item-4/, /about/parts/item-5/, /history/7th/"
+      },
+      {
+        "cat": "Perf",
+        "severity": "low",
+        "fixable": "EXTERNAL",
+        "title": "Total Blocking Time",
+        "pages": "/contact/, /history/6th/, /history/8th/, /history/1st/"
       },
       {
         "cat": "BP",
@@ -311,6 +304,13 @@
         "fixable": "EXTERNAL",
         "title": "Reduce JavaScript execution time",
         "pages": "/history/6th/"
+      },
+      {
+        "cat": "Perf",
+        "severity": "high",
+        "fixable": "EXTERNAL",
+        "title": "Minimize main-thread work",
+        "pages": "/history/6th/"
       }
     ]
   },
@@ -318,7 +318,7 @@
     "latestScores": [
       {
         "name": "/",
-        "performance": 93,
+        "performance": 99,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100
@@ -353,7 +353,7 @@
       },
       {
         "name": "/about/parts/item-3/",
-        "performance": 99,
+        "performance": 100,
         "accessibility": 96,
         "bestPractices": 100,
         "seo": 100
@@ -387,29 +387,29 @@
         "seo": 100
       },
       {
-        "name": "/contact/",
-        "performance": 87,
-        "accessibility": 100,
-        "bestPractices": 96,
-        "seo": 100
-      },
-      {
-        "name": "/history/",
+        "name": "/faqs/",
         "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       {
+        "name": "/contact/",
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      {
         "name": "/history/6th/",
-        "performance": 86,
+        "performance": 94,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100
       },
       {
         "name": "/history/8th/",
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
@@ -422,21 +422,7 @@
         "seo": 100
       },
       {
-        "name": "/history/3rd/",
-        "performance": 100,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      {
         "name": "/history/1st/",
-        "performance": 100,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      {
-        "name": "/privacy/",
         "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
@@ -449,49 +435,42 @@
         "severity": "good",
         "fixable": "FIXABLE",
         "title": "Largest Contentful Paint",
-        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /contact/, /history/, /history/6th/, /history/8th/, /history/3rd/, /history/1st/, /privacy/"
-      },
-      {
-        "cat": "Perf",
-        "severity": "low",
-        "fixable": "EXTERNAL",
-        "title": "Total Blocking Time",
-        "pages": "/, /contact/, /history/6th/"
+        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /faqs/, /contact/, /history/6th/, /history/8th/, /history/1st/"
       },
       {
         "cat": "Perf",
         "severity": "good",
         "fixable": "FIXABLE",
         "title": "Speed Index",
-        "pages": "/, /about/parts/item-5/, /history/6th/, /history/8th/"
+        "pages": "/, /contact/, /history/6th/, /history/8th/"
       },
       {
         "cat": "Perf",
         "severity": "low",
         "fixable": "EXTERNAL",
         "title": "Use efficient cache lifetimes",
-        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /contact/, /history/, /history/6th/, /history/8th/, /history/5th/, /history/3rd/, /history/1st/, /privacy/"
+        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /faqs/, /contact/, /history/6th/, /history/8th/, /history/5th/, /history/1st/"
       },
       {
         "cat": "Perf",
         "severity": "low",
         "fixable": "EXTERNAL",
         "title": "Font display",
-        "pages": "/, /contact/, /history/6th/, /history/8th/"
+        "pages": "/, /history/6th/"
       },
       {
         "cat": "Perf",
         "severity": "low",
         "fixable": "FIXABLE",
         "title": "Improve image delivery",
-        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /contact/, /history/, /history/6th/, /history/8th/, /history/5th/, /history/3rd/, /history/1st/, /privacy/"
+        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /faqs/, /contact/, /history/6th/, /history/8th/, /history/5th/, /history/1st/"
       },
       {
         "cat": "Perf",
         "severity": "high",
         "fixable": "EXTERNAL",
         "title": "Network dependency tree",
-        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /contact/, /history/, /history/6th/, /history/8th/, /history/5th/, /history/3rd/, /history/1st/, /privacy/"
+        "pages": "/, /about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /faqs/, /contact/, /history/6th/, /history/8th/, /history/5th/, /history/1st/"
       },
       {
         "cat": "Perf",
@@ -502,10 +481,10 @@
       },
       {
         "cat": "Perf",
-        "severity": "low",
+        "severity": "good",
         "fixable": "EXTERNAL",
         "title": "Max Potential First Input Delay",
-        "pages": "/, /about/parts/item-2/, /contact/, /history/6th/, /history/8th/"
+        "pages": "/, /contact/, /history/6th/"
       },
       {
         "cat": "Perf",
@@ -519,7 +498,7 @@
         "severity": "low",
         "fixable": "EXTERNAL",
         "title": "Reduce unused JavaScript",
-        "pages": "/, /contact/, /history/6th/, /history/8th/, /history/3rd/, /history/1st/"
+        "pages": "/, /contact/, /history/6th/, /history/8th/, /history/1st/"
       },
       {
         "cat": "Perf",
@@ -547,7 +526,7 @@
         "severity": "high",
         "fixable": "FIXABLE",
         "title": "LCP request discovery",
-        "pages": "/about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /contact/, /history/, /history/8th/, /history/5th/, /privacy/"
+        "pages": "/about/, /about/parts/, /about/parts/item-1/, /about/parts/item-2/, /about/parts/item-3/, /about/parts/item-4/, /about/parts/item-5/, /voices/, /media/, /faqs/, /contact/, /history/8th/, /history/5th/"
       },
       {
         "cat": "Perf",
@@ -571,25 +550,18 @@
         "pages": "/about/parts/item-1/, /about/parts/item-2/, /about/parts/item-4/, /about/parts/item-5/"
       },
       {
+        "cat": "Perf",
+        "severity": "low",
+        "fixable": "EXTERNAL",
+        "title": "Total Blocking Time",
+        "pages": "/contact/, /history/6th/"
+      },
+      {
         "cat": "BP",
         "severity": "high",
         "fixable": "FIXABLE",
         "title": "Browser errors were logged to the console",
         "pages": "/contact/"
-      },
-      {
-        "cat": "Perf",
-        "severity": "high",
-        "fixable": "EXTERNAL",
-        "title": "Reduce JavaScript execution time",
-        "pages": "/history/6th/"
-      },
-      {
-        "cat": "Perf",
-        "severity": "high",
-        "fixable": "EXTERNAL",
-        "title": "Minimize main-thread work",
-        "pages": "/history/6th/"
       }
     ]
   },
@@ -708,13 +680,6 @@
   "history": {
     "mobile": [
       {
-        "date": "2026-12-06",
-        "performance": 95,
-        "accessibility": 96,
-        "bestPractices": 96,
-        "seo": 100
-      },
-      {
         "date": "2026-12-08",
         "performance": 79,
         "accessibility": 96,
@@ -790,16 +755,16 @@
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100
-      }
-    ],
-    "desktop": [
+      },
       {
-        "date": "2026-12-06",
-        "performance": 98,
+        "date": "2026-12-18",
+        "performance": 97,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100
-      },
+      }
+    ],
+    "desktop": [
       {
         "date": "2026-12-08",
         "performance": 87,
@@ -873,6 +838,13 @@
       {
         "date": "2026-12-17",
         "performance": 93,
+        "accessibility": 96,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      {
+        "date": "2026-12-18",
+        "performance": 99,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100
